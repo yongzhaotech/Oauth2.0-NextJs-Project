@@ -28,6 +28,7 @@ export const AdList = ({ ads: list }: ListProps) => {
         pageSize,
         setPageSize,
         sortData,
+        order,
         clientSearch,
     } = usePage(list, "ads", "name");
 
@@ -48,6 +49,7 @@ export const AdList = ({ ads: list }: ListProps) => {
                     columns={columns}
                     data={ads}
                     sortData={sortData}
+                    order={order}
                     clientSearch={{
                         ...clientSearch,
                         filterText: t("adsTable.search"),

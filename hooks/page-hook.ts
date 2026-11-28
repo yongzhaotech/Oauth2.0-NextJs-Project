@@ -64,7 +64,7 @@ export const usePage = <T,>(data: T[], resourceName: string, searchField?: keyof
 
     const normalizedSearch = debouncedSearch.trim().toLowerCase();
 
-    const { sortedData, sortData } = useSorting(data);
+    const { sortedData, sortData, order } = useSorting(data);
 
     const filteredData = useMemo(() => {
         if (!searchField || !normalizedSearch) return sortedData;
@@ -106,6 +106,7 @@ export const usePage = <T,>(data: T[], resourceName: string, searchField?: keyof
         pageSize,
         setPageSize,
         sortData,
+        order,
         clientSearch: { search: setSearch, value: search },
         data: list,
         pages

@@ -12,14 +12,23 @@ type TableProps<T = Ad | User> = {
         value: string;
         filterText: string;
     };
+    order: {
+        key: keyof T | null;
+        ascending: boolean;
+    };
 };
 
 const Header = <T,>({
     column,
     sortData,
+    order: { key, ascending },
 }: {
     column: Column<T>;
     sortData: (field: keyof T) => void;
+    order: {
+        key: keyof T | null;
+        ascending: boolean;
+    };
 }) => {
     if (column.sortable) {
         return (
@@ -29,6 +38,7 @@ const Header = <T,>({
                 onClick={() => sortData(column.field)}
             >
                 {column.title}
+                {key === column.field && (ascending ? "▲" : "▼")}
             </th>
         );
     }
@@ -47,6 +57,7 @@ export const Table = <T,>({
     data,
     sortData,
     clientSearch,
+    order,
 }: TableProps<T>) => {
     return (
         <>
@@ -70,6 +81,7 @@ export const Table = <T,>({
                                 key={String(column.field)}
                                 column={column}
                                 sortData={sortData}
+                                order={order}
                             />
                         ))}
                     </tr>

@@ -92,6 +92,6 @@ export const useSorting = <T>(data: T[]) => {
         return sorting(data, order.key as keyof T, order.ascending);
     }, [data, order]);
 
-    return { sortedData, sortData };
+    return { sortedData, sortData, order };
 
 };

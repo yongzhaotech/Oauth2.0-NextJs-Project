@@ -28,6 +28,7 @@ export const UsersList = ({ users: list }: ListProps) => {
         pageSize,
         setPageSize,
         sortData,
+        order,
         clientSearch,
     } = usePage(list, "users", "email");
 
@@ -48,6 +49,7 @@ export const UsersList = ({ users: list }: ListProps) => {
                     columns={columns}
                     data={users}
                     sortData={sortData}
+                    order={order}
                     clientSearch={{
                         ...clientSearch,
                         filterText: t("usersTable.search"),
