@@ -109,7 +109,7 @@ mkcert localhost nextjs.app.test auth.app.test react.app.test 127.0.0.1
     - nssm restart NginxService from an Admin terminal whenever nginx.conf is editted
 
 ### Auto-Start PM2 & Node Apps on Windows Boot
-    -  pm2 start ./node_modules/next/dist/bin/next --name "nextjs-project" -- start -H 127.0.0.1 -p 3001
+    - pm2 start ./node_modules/next/dist/bin/next --name "nextjs-project" -- start -H 127.0.0.1 -p 3001
     - Verify Next.js app (and Express/React apps, if managed by PM2) are online, port 3001
     pm2 status
     - Snapshot the running process list so PM2 knows what to restore on boot

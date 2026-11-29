@@ -62,16 +62,14 @@ export const Table = <T,>({
     return (
         <>
             {clientSearch && (
-                <div className="mb-4">
-                    <input
-                        type="text"
-                        name="filter"
-                        placeholder={clientSearch.filterText}
-                        value={clientSearch.value}
-                        className="border border-gray-300 px-2 py-1"
-                        onChange={(e) => clientSearch.search(e.target.value)}
-                    />
-                </div>
+                <input
+                    type="text"
+                    name="filter"
+                    placeholder={clientSearch.filterText}
+                    value={clientSearch.value}
+                    className="border border-gray-300 px-2 py-1 mb-2"
+                    onChange={(e) => clientSearch.search(e.target.value)}
+                />
             )}
             <table className="w-full border-collapse border border-gray-300">
                 <thead>
