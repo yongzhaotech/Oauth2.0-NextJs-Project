@@ -11,6 +11,9 @@
     "pageSize": "每页 {{size}} 条",
     "refresh": "刷新",
     "refreshing": "刷新中...",
+    "loadingResource": "正在加载资源...",
+    "somethingWentWrong": "出了点问题。",
+    "retry": "重试",
     "adsTable": {
         "id": "ID",
         "name": "名称",

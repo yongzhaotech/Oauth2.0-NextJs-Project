@@ -11,6 +11,9 @@
     "pageSize": "Page size {{size}}",
     "refresh": "Refresh",
     "refreshing": "Refreshing...",
+    "loadingResource": "Loading resource...",
+    "somethingWentWrong": "Something went wrong.",
+    "retry": "Retry",
     "adsTable": {
         "id": "ID",
         "name": "Name",

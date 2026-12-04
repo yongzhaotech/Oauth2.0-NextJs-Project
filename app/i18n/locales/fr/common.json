@@ -11,6 +11,9 @@
     "pageSize": "Taille de page {{size}}",
     "refresh": "Rafraîchir",
     "refreshing": "Rafraîchissement...",
+    "loadingResource": "Chargement de la ressource...",
+    "somethingWentWrong": "Une erreur est survenue.",
+    "retry": "Réessayer",
     "adsTable": {
         "id": "ID",
         "name": "Nom",
