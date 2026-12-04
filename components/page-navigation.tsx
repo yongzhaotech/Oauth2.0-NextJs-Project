@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "next-i18next/client";
+import { useTransition } from "react";
 
 type NavigationProps = {
     pageSize: number;
@@ -8,6 +9,7 @@ type NavigationProps = {
     pageNumber: number;
     setPageNumber: (page: number) => void;
     pages: string[];
+    refresh?: () => void;
 };
 
 export const Navigation = ({
@@ -16,11 +18,22 @@ export const Navigation = ({
     pageNumber,
     setPageNumber,
     pages,
+    refresh,
 }: NavigationProps) => {
     const { t } = useT("common");
+    const [isPending, startTransition] = useTransition();
 
     return (
         <nav className="flex justify-center gap-1 mb-4">
+            {refresh && (
+                <button
+                    onClick={() => startTransition(() => refresh())}
+                    className={`rounded border px-2 py-1 ${isPending ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+                    disabled={isPending}
+                >
+                    {isPending ? t("refreshing") : t("refresh")}
+                </button>
+            )}
             <select
                 value={pageSize}
                 onChange={(e) => {
@@ -39,7 +52,7 @@ export const Navigation = ({
                 <button
                     key={page}
                     onClick={() => setPageNumber(Number(page))}
-                    className={`rounded border px-2 py-1 ${pageNumber === Number(page) ? "bg-gray-200" : "cursor-pointer"}`}
+                    className={`rounded border px-2 py-1 ${pageNumber === Number(page) ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
                     disabled={pageNumber === Number(page)}
                 >
                     {page}

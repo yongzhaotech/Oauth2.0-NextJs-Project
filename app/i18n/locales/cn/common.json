@@ -9,6 +9,8 @@
     "backToAds": "返回广告",
     "notAllowed": "您无权访问此页面。",
     "pageSize": "每页 {{size}} 条",
+    "refresh": "刷新",
+    "refreshing": "刷新中...",
     "adsTable": {
         "id": "ID",
         "name": "名称",

@@ -6,6 +6,7 @@ import { usePage } from "@/hooks/page-hook";
 import { Table } from "@/components/table";
 import { useUsersTableColumns } from "@/hooks/column-hook";
 import { Navigation } from "@/components/page-navigation";
+import { reloadUsers } from "@/utils/cache";
 
 type ListProps = {
     users: User[];
@@ -31,6 +32,9 @@ export const UsersList = ({ users: list }: ListProps) => {
         order,
         clientSearch,
     } = usePage(list, "users", "email");
+    const refresh = async () => {
+        await reloadUsers();
+    };
 
     return (
         <>
@@ -43,6 +47,7 @@ export const UsersList = ({ users: list }: ListProps) => {
                 pageSize={pageSize}
                 setPageSize={setPageSize}
                 pages={pages}
+                refresh={refresh}
             />
             <div className="overflow-x-auto">
                 <Table

@@ -9,6 +9,8 @@
     "backToAds": "Retour aux annonces",
     "notAllowed": "Vous n'êtes pas autorisé à accéder à cette page.",
     "pageSize": "Taille de page {{size}}",
+    "refresh": "Rafraîchir",
+    "refreshing": "Rafraîchissement...",
     "adsTable": {
         "id": "ID",
         "name": "Nom",

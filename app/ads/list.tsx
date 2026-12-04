@@ -6,6 +6,7 @@ import { usePage } from "@/hooks/page-hook";
 import { useAdsTableColumns } from "@/hooks/column-hook";
 import { Table } from "@/components/table";
 import { Navigation } from "@/components/page-navigation";
+import { reloadAds } from "@/utils/cache";
 
 type ListProps = {
     ads: AdSummary[];
@@ -20,6 +21,9 @@ const Header = ({ nums }: { nums: number }) => {
 export const AdList = ({ ads: list }: ListProps) => {
     const { t } = useT("common");
     const columns = useAdsTableColumns();
+    const refresh = async() =>{
+        await reloadAds();
+    };
     const {
         data: ads,
         pages,
@@ -43,6 +47,7 @@ export const AdList = ({ ads: list }: ListProps) => {
                 pageSize={pageSize}
                 setPageSize={setPageSize}
                 pages={pages}
+                refresh={refresh}
             />
             <div className="overflow-x-auto">
                 <Table
