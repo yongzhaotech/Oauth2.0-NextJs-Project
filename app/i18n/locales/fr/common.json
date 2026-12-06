@@ -29,6 +29,7 @@
     "details": {
         "title": "Détails de l'annonce",
         "backToAds": "Retour aux annonces",
+        "backToHostShell": "Retour au Host Shell",
         "adId": "Annonce #{{id}}",
         "free": "Gratuit",
         "posted": "Publié",
@@ -68,6 +69,7 @@
     },
     "navs": {
         "home": "Accueil",
-        "users": "Utilisateurs"
+        "users": "Utilisateurs",
+        "hostShell": "Host Shell"
     }
 }

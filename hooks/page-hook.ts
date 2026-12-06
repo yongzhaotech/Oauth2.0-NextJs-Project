@@ -1,4 +1,4 @@
-import { useState, useMemo, use } from "react";
+import { useState, useMemo, use } from "@/utils/federation";
 import { pagination } from "@/utils/helper";
 import { useSorting } from "@/hooks/sort-hook";
 import { useDebounce } from "@/hooks/debounce-hook";

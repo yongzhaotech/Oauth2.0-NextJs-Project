@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect } from '@/utils/federation';
 
 export const useDebounce = (cb: () => void, delay = 500) => {
     useEffect(() => {
