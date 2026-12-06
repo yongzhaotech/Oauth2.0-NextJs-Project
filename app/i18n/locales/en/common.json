@@ -29,6 +29,7 @@
     "details": {
         "title": "Advertise details",
         "backToAds": "Back to Advertisements",
+        "backToHostShell": "Back to Host Shell",
         "free": "Free",
         "posted": "Posted",
         "adId": "Advertisement #{{id}}",
@@ -68,6 +69,7 @@
     },
     "navs": {
         "home": "Home",
-        "users": "Users"
+        "users": "Users",
+        "hostShell": "Host Shell"
     }
 }

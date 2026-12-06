@@ -1,7 +1,7 @@
 "use client";
 
 import { useT } from "next-i18next/client";
-import { useTransition } from "react";
+import { useTransition } from "@/utils/federation";
 
 type NavigationProps = {
     pageSize: number;
@@ -61,3 +61,5 @@ export const Navigation = ({
         </nav>
     );
 };
+
+export default Navigation;

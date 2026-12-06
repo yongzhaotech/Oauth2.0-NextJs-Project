@@ -92,7 +92,9 @@ start .\nginx.exe
 tasklist | grep -i nginx
 
 # cd C:\nginx-1.31.10\conf
-mkcert localhost nextjs.app.test auth.app.test react.app.test 127.0.0.1
+<!-- mkcert localhost nextjs.app.test auth.app.test react.app.test 127.0.0.1 -->
+mkcert -cert-file nextjs.app.test+3.pem -key-file nextjs.app.test+3-key.pem localhost "*.app.test" nextjs.app.test auth.app.test react.app.test host.app.test 127.0.0.1
+
 
 ### PM2 and Nginx to auto-start on Windows boot
     - Install NSSM (run in Windows Command Prompt cmd.exe or PowerShell):
@@ -109,7 +111,9 @@ mkcert localhost nextjs.app.test auth.app.test react.app.test 127.0.0.1
     - nssm restart NginxService from an Admin terminal whenever nginx.conf is editted
 
 ### Auto-Start PM2 & Node Apps on Windows Boot
-    - pm2 start ./node_modules/next/dist/bin/next --name "nextjs-project" -- start -H 127.0.0.1 -p 3001
+    <!-- - pm2 start ./node_modules/next/dist/bin/next --name "nextjs-project" -- start -H 127.0.0.1 -p 3001 -->
+    <!-- - pm2 start ./node_modules/.bin/vinext --name "nextjs-project" -- start --port 3001 --hostname 127.0.0.1 -->
+    - pm2 start ./node_modules/vinext/dist/cli.js --name "nextjs-project" -- start -H 127.0.0.1 -p 3001
     - Verify Next.js app (and Express/React apps, if managed by PM2) are online, port 3001
     pm2 status
     - Snapshot the running process list so PM2 knows what to restore on boot

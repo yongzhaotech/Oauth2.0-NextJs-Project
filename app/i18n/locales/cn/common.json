@@ -29,6 +29,7 @@
     "details": {
         "title": "广告详情",
         "backToAds": "返回广告",
+        "backToHostShell": "返回主机壳",
         "adId": "广告 #{{id}}",
         "free": "免费",
         "posted": "已发布",
@@ -68,6 +69,7 @@
     },
     "navs": {
         "home": "首页",
-        "users": "用户"
+        "users": "用户",
+        "hostShell": "主机壳"
     }
 }

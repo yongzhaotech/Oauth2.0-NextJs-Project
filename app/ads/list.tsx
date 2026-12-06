@@ -64,3 +64,5 @@ export const AdList = ({ ads: list }: ListProps) => {
         </>
     );
 };
+
+export default AdList;
