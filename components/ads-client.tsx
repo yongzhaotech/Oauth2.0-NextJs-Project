@@ -121,7 +121,7 @@ const Table = <T,>({
                     onChange={(e) => clientSearch.search(e.target.value)}
                 />
             )}
-            <table className="w-full border-collapse border border-gray-300">
+            <table className="w-full border-collapse border border-gray-300 mt-2">
                 <thead>
                     <tr>
                         {columns.map((column) => (
@@ -176,7 +176,7 @@ export const AdList = ({ ads: list }: ListProps) => {
     } = usePage(list, "ads", "name");
 
     return (
-        <>
+        <div id="nextjs-ads-list">
             <h3 className="mb-4 text-xl font-semibold">
                 <Header nums={pages.length} />
             </h3>
@@ -199,7 +199,7 @@ export const AdList = ({ ads: list }: ListProps) => {
                     }}
                 />
             </div>
-        </>
+        </div>
     );
 };
 
