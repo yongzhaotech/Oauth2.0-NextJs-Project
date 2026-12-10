@@ -6,7 +6,7 @@ import { usePage } from "@/hooks/page-hook";
 import { useAdsTableColumns } from "@/hooks/column-hook";
 import { Table } from "@/components/table";
 import { Navigation } from "@/components/page-navigation";
-import { reloadAds } from "@/utils/cache";
+import { reloadAds } from "@/utils/server-action";
 
 type ListProps = {
     ads: AdSummary[];

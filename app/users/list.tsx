@@ -6,7 +6,7 @@ import { usePage } from "@/hooks/page-hook";
 import { Table } from "@/components/table";
 import { useUsersTableColumns } from "@/hooks/column-hook";
 import { Navigation } from "@/components/page-navigation";
-import { reloadUsers } from "@/utils/cache";
+import { reloadUsers } from "@/utils/server-action";
 
 type ListProps = {
     users: User[];

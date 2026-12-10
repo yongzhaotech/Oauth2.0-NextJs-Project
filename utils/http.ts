@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { mysql as sql } from "@/utils/mysql";
 import { cacheLife } from "next/cache";
-import { getUserAccessLevel } from "@/utils/auth";
+import { getAuthAccessLevel } from "@/utils/auth";
 
 export type Ad = {
     id: number;
@@ -141,7 +141,7 @@ const getUserDetailData = cache(async (id: number | string) => {
 });
 
 export const getUserDetail = async (id: number | string) => {
-    const accessLevel = await getUserAccessLevel();
+    const accessLevel = await getAuthAccessLevel();
     if (accessLevel === null || accessLevel < 2) {
         throw new Error("Not authorized to read user details");
     }
@@ -149,7 +149,7 @@ export const getUserDetail = async (id: number | string) => {
 };
 
 export const getUsers = async (): Promise<User[]> => {
-    const accessLevel = await getUserAccessLevel();
+    const accessLevel = await getAuthAccessLevel();
     if (accessLevel === null || accessLevel < 2) {
         throw new Error("Not authorized to read users");
     }

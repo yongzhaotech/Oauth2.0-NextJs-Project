@@ -6,7 +6,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { connection } from "next/server";
 import "./globals.css";
 import { AppAuthProvider, TopNavigation } from "./clients";
-import { getAccessTokenPayload } from "@/utils/auth";
+import { getAuthStatus, type AuthStatus } from "@/utils/auth";
 
 initServerI18next(i18nConfig);
 
@@ -28,21 +28,19 @@ async function RequestContent({ children }: { children: ReactNode }) {
         ["common"],
         [lng, i18nConfig.fallbackLng]
     );
-    const accessTokenPayload = await getAccessTokenPayload();
-    const name =
-        typeof accessTokenPayload?.name === "string"
-            ? accessTokenPayload.name
-            : "";
 
+    const authStatus = (await getAuthStatus()) ?? ({} as AuthStatus);
+    const { isAuthenticated = false, user: { name } = {} } = authStatus;
     return (
         <I18nProvider language={lng} resources={resources}>
             <header className="w-full border-b border-gray-200 bg-white px-4 py-3 text-center">
                 <h1 className="text-xl font-semibold">
-                    {t("siteTitle", { name })}
+                    {t("siteTitle")}
+                    {name && t("hello", { name })}
                 </h1>
-                <TopNavigation />
+                <TopNavigation isAuthenticated={isAuthenticated} />
             </header>
-            <AppAuthProvider isAuthenticated={Boolean(accessTokenPayload)}>
+            <AppAuthProvider isAuthenticated={isAuthenticated}>
                 {children}
             </AppAuthProvider>
         </I18nProvider>
