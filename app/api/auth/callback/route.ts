@@ -1,7 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { saveTokens } from "@/utils/auth";
-import { getCallbackUri, getOidcSettings, validateIdToken } from "@/utils/oidc";
+import { getCallbackUri, getOidcSettings } from "@/utils/oidc";
 
 const transactionCookieNames = ["oidc_state", "oidc_nonce", "oidc_code_verifier"] as const;
 
@@ -47,6 +46,7 @@ export async function GET(request: NextRequest) {
                 code,
                 redirect_uri: getCallbackUri(request.url),
                 code_verifier: codeVerifier,
+                nonce
             }),
             cache: "no-store",
         });
@@ -54,30 +54,25 @@ export async function GET(request: NextRequest) {
             return finish(request, "/?auth_error=token_exchange_failed", 303);
         }
 
+        // id_token is validated on the auth server, access and refresh tokens are stored securely on the server, an opaque session id is
+        // set to the httponly, secure, sameSite = 'lax' cookie to maintain the session
         const tokenSet = await tokenResponse.json() as {
-            access_token?: unknown;
-            refresh_token?: unknown;
-            refresh_token_expires_in?: unknown;
-            id_token?: unknown;
+            user: { name: string, email: string }
         };
         if (
-            typeof tokenSet.access_token !== "string" ||
-            typeof tokenSet.refresh_token !== "string" ||
-            typeof tokenSet.id_token !== "string"
+            typeof tokenSet.user !== "object" ||
+            typeof tokenSet.user.name !== "string" ||
+            typeof tokenSet.user.email !== "string"
         ) {
             return finish(request, "/?auth_error=invalid_token_response", 303);
         }
 
-        await validateIdToken(tokenSet.id_token, nonce, clientId, metadata);
-        await saveTokens({
-            access_token: tokenSet.access_token,
-            refresh_token: tokenSet.refresh_token,
-            refresh_token_expires_in: typeof tokenSet.refresh_token_expires_in === "number"
-                ? tokenSet.refresh_token_expires_in
-                : undefined,
-        });
+        const response = finish(request, "/", 303);
+        for (const cookie of tokenResponse.headers.getSetCookie()) {
+            response.headers.append("Set-Cookie", cookie);
+        }
+        return response;
 
-        return finish(request, "/", 303);
     } catch {
         return finish(request, "/?auth_error=sign_in_failed", 303);
     }
