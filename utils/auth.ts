@@ -1,17 +1,10 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { mysql } from "@/utils/mysql";
 
 export type Tokens = {
     access_token?: string;
     refresh_token?: string;
     refresh_token_expires_in?: number;
-};
-
-type StoredTokens = {
-    access_token?: unknown;
-    refresh_token?: unknown;
-    refresh_token_expires_at?: unknown;
 };
 
 export type AuthStatus = {
@@ -25,21 +18,6 @@ export type AuthStatus = {
 
 export const getSessionId = async () => {
     return (await cookies()).get("session_id")?.value;
-};
-
-const getStoredTokens = async (sessionId: string): Promise<StoredTokens | undefined> => {
-    const result = await mysql.executeQuery("select", "auth_tokens", { session_id: sessionId });
-    if (result.error) {
-        throw new Error("Could not read authentication tokens");
-    }
-    return result.data?.[0] as StoredTokens | undefined;
-};
-
-export const getRefreshToken = async (): Promise<string | null> => {
-    const sessionId = await getSessionId();
-    if (!sessionId) return null;
-    const stored = await getStoredTokens(sessionId);
-    return typeof stored?.refresh_token === "string" ? stored.refresh_token : null;
 };
 
 export const getAuthStatus = async (): Promise<AuthStatus | undefined> => {
