@@ -54,7 +54,6 @@ export const getAuthStatus = async (): Promise<AuthStatus | undefined> => {
                 "Content-Type": "application/x-www-form-urlencoded"
             },
             body: new URLSearchParams({
-                client_id: process.env.OIDC_CLIENT_ID as string,
                 session_id: sessionId as string
             })
         });
