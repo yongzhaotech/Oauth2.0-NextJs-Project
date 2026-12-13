@@ -43,10 +43,10 @@ Configure these server-side environment variables for the Next.js app:
 
 ```env
 OIDC_CLIENT_ID=nextjs-project
-OIDC_AUTHORITY=https://auth.app.test
-OIDC_REDIRECT_URI=https://nextjs.app.test/api/auth/callback
+OIDC_AUTHORITY=https://auth.laoye-frontend.ca
+OIDC_REDIRECT_URI=https://nextjs.laoye-frontend.ca/api/auth/callback
 OIDC_RESPONSE_TYPE=code
 OIDC_SCOPE=openid profile email api.read access_level
 ```
 
-`OIDC_REDIRECT_URI` must exactly match a URI allowed for `nextjs-project` in the IDP. The local IDP is configured for `https://nextjs.app.test/api/auth/callback` in `module/oidc-provider.ts of NodeJs---esaleshome.com`. Use HTTPS and the matching public callback URI outside local development.
+`OIDC_REDIRECT_URI` must exactly match a URI allowed for `nextjs-project` in the IDP. The local IDP is configured for `https://nextjs.laoye-frontend.ca/api/auth/callback` in `module/oidc-provider.ts of NodeJs---esaleshome.com`. Use HTTPS and the matching public callback URI outside local development.

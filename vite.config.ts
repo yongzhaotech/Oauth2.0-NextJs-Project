@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     server: {
         port: 3001,
-        origin: 'https://nextjs.app.test',
+        origin: 'https://nextjs.laoye-frontend.ca',
     },
     plugins: [
         federation({
