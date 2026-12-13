@@ -24,7 +24,7 @@ export const Navigation = ({
     const [isPending, startTransition] = useTransition();
 
     return (
-        <nav className="flex justify-center gap-1 mb-4">
+        <nav className="flex justify-center gap-1 mb-4 flex-wrap">
             {refresh && (
                 <button
                     onClick={() => startTransition(() => refresh())}
